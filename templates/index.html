@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Welcome to Hogwarts{% endblock %}
+{% block content %}
+    <section class="hero">
+        <h1>Welcome to the Hogwarts Portal</h1>
+        <p>Explore the four houses of Hogwarts School of Witchcraft and Wizardry, and meet some of the witches and wizards who studied there.</p>
+    </section>
+
+    <section class="house-preview">
+        {% for house in houses %}
+        <div class="house-card house-{{ house.name|lower }}">
+            <img class="house-icon" src="{{ url_for('static', filename='img/' + house.icon) }}" alt="{{ house.animal }} icon">
+            <h2>{{ house.name }}</h2>
+            <p>{{ house.traits }}</p>
+        </div>
+        {% endfor %}
+    </section>
+{% endblock %}

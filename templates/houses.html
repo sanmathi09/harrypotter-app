@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Houses{% endblock %}
+{% block content %}
+    <h1>The Four Houses</h1>
+    <div class="house-grid">
+        {% for house in houses %}
+        <div class="house-card house-{{ house.name|lower }}">
+            <img class="house-icon" src="{{ url_for('static', filename='img/' + house.icon) }}" alt="{{ house.animal }} icon">
+            <h2>{{ house.name }}</h2>
+            <ul>
+                <li><strong>Founder:</strong> {{ house.founder }}</li>
+                <li><strong>Colors:</strong> {{ house.colors }}</li>
+                <li><strong>Element:</strong> {{ house.element }}</li>
+                <li><strong>Animal:</strong> {{ house.animal }}</li>
+                <li><strong>Traits:</strong> {{ house.traits }}</li>
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Characters{% endblock %}
+{% block content %}
+    <h1>Characters</h1>
+    <p class="subtitle">Live data fetched from the public HP-API.</p>
+
+    {% if characters %}
+    <div class="character-grid">
+        {% for c in characters %}
+        <div class="character-card">
+            {% if c.image %}
+            <img src="{{ c.image }}" alt="{{ c.name }}">
+            {% endif %}
+            <h3>{{ c.name }}</h3>
+            <p>House: {{ c.house or "Unknown" }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">Could not reach the character API right now. Please try again in a moment.</p>
+    {% endif %}
+{% endblock %}
