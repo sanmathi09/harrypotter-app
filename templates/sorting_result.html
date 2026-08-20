@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Your House{% endblock %}
+{% block content %}
+    <div class="sorting-result house-{{ house.name|lower }}">
+        <img class="house-icon large" src="{{ url_for('static', filename='img/' + house.icon) }}" alt="{{ house.animal }} icon">
+        <h1>{{ house.name }}!</h1>
+        <p class="result-traits">{{ house.traits }}</p>
+        <p>The Sorting Hat has spoken. Welcome to {{ house.name }}, where {{ house.founder }} would be proud to call you one of their own.</p>
+    </div>
+
+    <a href="{{ url_for('sorting_hat') }}" class="quiz-submit retry-link">Take the Quiz Again</a>
+{% endblock %}

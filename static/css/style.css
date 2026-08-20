@@ -127,3 +127,82 @@ footer {
     color: #7a7a8c;
     font-size: 0.85rem;
 }
+
+.quiz-form {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.quiz-question {
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    background: #1a1a2e;
+}
+
+.quiz-question legend {
+    padding: 0 0.5rem;
+    color: #d3a625;
+    font-weight: bold;
+}
+
+.quiz-option {
+    display: block;
+    padding: 0.5rem 0;
+    cursor: pointer;
+}
+
+.quiz-option input {
+    margin-right: 0.6rem;
+}
+
+.quiz-submit {
+    display: inline-block;
+    background: #d3a625;
+    color: #1a1a2e;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.quiz-submit:hover {
+    background: #f1c94a;
+}
+
+.retry-link {
+    display: block;
+    width: fit-content;
+    margin: 2rem auto 0;
+}
+
+.sorting-result {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 2.5rem;
+    border-radius: 14px;
+    background: #1a1a2e;
+    border: 2px solid #444;
+}
+
+.sorting-result h1 {
+    font-size: 2.4rem;
+    color: #d3a625;
+    margin: 0.5rem 0;
+}
+
+.house-icon.large {
+    width: 100px;
+    height: 100px;
+}
+
+.result-traits {
+    font-style: italic;
+    color: #b8b0a0;
+    margin-bottom: 1rem;
+}

@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 import requests
 
 app = Flask(__name__)
@@ -44,7 +44,53 @@ HOUSES = [
     },
 ]
 
+HOUSE_BY_NAME = {h["name"]: h for h in HOUSES}
+
 HP_API_URL = "https://hp-api.onrender.com/api/characters"
+
+# Each quiz question maps an answer option to a house name.
+QUIZ_QUESTIONS = [
+    {
+        "id": "q1",
+        "prompt": "Choose a quality you value most in yourself:",
+        "options": [
+            ("Bravery", "Gryffindor"),
+            ("Ambition", "Slytherin"),
+            ("Knowledge", "Ravenclaw"),
+            ("Loyalty", "Hufflepuff"),
+        ],
+    },
+    {
+        "id": "q2",
+        "prompt": "Pick a place you'd rather spend an evening:",
+        "options": [
+            ("On an adventure outdoors", "Gryffindor"),
+            ("Plotting your next big move", "Slytherin"),
+            ("Buried in a good book", "Ravenclaw"),
+            ("With close friends by the fire", "Hufflepuff"),
+        ],
+    },
+    {
+        "id": "q3",
+        "prompt": "A friend is in trouble. What do you do first?",
+        "options": [
+            ("Charge in to help immediately", "Gryffindor"),
+            ("Calculate the smartest way to fix it", "Slytherin"),
+            ("Research every possible solution", "Ravenclaw"),
+            ("Stay by their side no matter what", "Hufflepuff"),
+        ],
+    },
+    {
+        "id": "q4",
+        "prompt": "What matters most to you in a team?",
+        "options": [
+            ("Courage under pressure", "Gryffindor"),
+            ("Getting results", "Slytherin"),
+            ("Clever strategy", "Ravenclaw"),
+            ("Everyone pulling together fairly", "Hufflepuff"),
+        ],
+    },
+]
 
 
 @app.route("/")
@@ -66,6 +112,24 @@ def characters():
     except requests.RequestException:
         data = []
     return render_template("characters.html", characters=data)
+
+
+@app.route("/sorting-hat", methods=["GET", "POST"])
+def sorting_hat():
+    if request.method == "POST":
+        tally = {"Gryffindor": 0, "Slytherin": 0, "Ravenclaw": 0, "Hufflepuff": 0}
+        for question in QUIZ_QUESTIONS:
+            chosen_house = request.form.get(question["id"])
+            if chosen_house in tally:
+                tally[chosen_house] += 1
+
+        winner = max(tally, key=tally.get)
+        result_house = HOUSE_BY_NAME[winner]
+        return render_template(
+            "sorting_result.html", house=result_house, tally=tally
+        )
+
+    return render_template("sorting_hat.html", questions=QUIZ_QUESTIONS)
 
 
 @app.route("/about")

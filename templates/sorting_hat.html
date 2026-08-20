@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sorting Hat{% endblock %}
+{% block content %}
+    <h1>The Sorting Hat</h1>
+    <p class="subtitle">Answer honestly. The Hat sees through bluffing.</p>
+
+    <form method="POST" class="quiz-form">
+        {% for question in questions %}
+        <fieldset class="quiz-question">
+            <legend>{{ question.prompt }}</legend>
+            {% for label, house in question.options %}
+            <label class="quiz-option">
+                <input type="radio" name="{{ question.id }}" value="{{ house }}" required>
+                {{ label }}
+            </label>
+            {% endfor %}
+        </fieldset>
+        {% endfor %}
+
+        <button type="submit" class="quiz-submit">Sort Me!</button>
+    </form>
+{% endblock %}
